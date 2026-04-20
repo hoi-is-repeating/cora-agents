@@ -1,0 +1,17 @@
+# data artifacts
+data/
+!data/.gitkeep
+logs/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# editor
+.vscode/
+.idea/
+
+# env
+.env
