@@ -27,3 +27,4 @@ python -m vllm.entrypoints.openai.api_server \
   --dtype bfloat16 \
   --max-model-len 4096 \
   --gpu-memory-utilization 0.90
+  --guided-decoding-backend lm-format-enforcer \

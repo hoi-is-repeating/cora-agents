@@ -43,6 +43,8 @@ def main(config_path: str = "configs/default.yaml"):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     cw = load_cora_with_text(cfg["cora_dir"])
     emb = torch.load(cfg["embeddings_path"])
+    cw.data.x = emb.float()
+    print(f"loaded node features: shape={tuple(cw.data.x.shape)}")
 
     rows = []
     for agent in cfg["agents"]:

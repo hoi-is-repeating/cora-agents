@@ -81,6 +81,15 @@ def main(config_path: str = "configs/default.yaml"):
     cw = load_cora_with_text(cfg["cora_dir"])
     data = cw.data
 
+    # Load sentence-BERT embeddings as node features (data.x was a placeholder)
+    emb = torch.load(cfg["embeddings_path"])
+    assert emb.shape[0] == data.num_nodes, (
+        f"embeddings ({emb.shape[0]}) do not match num_nodes ({data.num_nodes})"
+    )
+    data.x = emb.float()
+    print(f"loaded node features from {cfg['embeddings_path']}: shape={tuple(data.x.shape)}")
+
+
     conditions = {
         "cora_original": data.edge_index,
         **{a: torch.load(Path(cfg["edge_sets_dir"]) / f"{a}.pt") for a in cfg["agents"]},
